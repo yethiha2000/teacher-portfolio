@@ -1,0 +1,347 @@
+:root {
+  --bg-app: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+  --bg-card: rgba(255, 255, 255, 0.9);
+  --primary: #10b981; /* ပိုမိုတောက်ပပြီး လှပသော Emerald Green */
+  --primary-hover: #059669;
+  --primary-light: #ecfdf5;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-color: rgba(241, 245, 249, 0.8);
+  --radius-lg: 30px; /* ပိုမို နူးညံ့သိမ်မွေ့သော အဝိုင်းဒီဇိုင်း */
+  --radius-md: 18px;
+  --radius-sm: 14px;
+  --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.06);
+  --shadow-hover: 0 30px 60px rgba(16, 185, 129, 0.12);
+}
+
+body {
+  background: var(--bg-app);
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.portfolio-app {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 20px;
+  box-sizing: border-box;
+}
+
+.portfolio-container {
+  max-width: 460px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.profile-card {
+  background-color: var(--bg-card);
+  backdrop-filter: blur(10px); /* Glassmorphism Effect */
+  border-radius: var(--radius-lg);
+  padding: 40px 32px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.profile-card:hover {
+  transform: translateY(-5px); /* ကတ်တစ်ခုလုံး အနည်းငယ် ကြွတက်လာစေရန် */
+}
+
+.bg-aura {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 200px;
+  background-color: rgba(16, 185, 129, 0.12);
+  filter: blur(40px);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.avatar-container {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.avatar-glow {
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  animation: spin 10s linear infinite;
+  filter: blur(20px);
+  opacity: 0.6;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #10b981 0deg, #6ee7b7 120deg, transparent 240deg, #10b981 360deg);
+}
+
+.avatar-spin-border {
+  position: absolute;
+  width: 105%;
+  height: 105%;
+  animation: spin 6s linear infinite;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #10b981 0deg, #a7f3d0 120deg, transparent 240deg, #10b981 360deg);
+  padding: 2px;
+}
+
+.avatar-inner {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  background-color: #fff;
+  border-radius: 50%;
+  padding: 3px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  z-index: 10;
+  overflow: hidden;
+}
+
+.avatar-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.avatar-inner img:hover {
+  transform: scale(1.12);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.teacher-name {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-main);
+  margin: 24px 0 0 0;
+  letter-spacing: -0.5px;
+}
+
+.teacher-badge {
+  background-color: var(--primary-light);
+  color: var(--primary);
+  padding: 6px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 50px;
+  margin-top: 8px;
+  letter-spacing: 0.5px;
+  border: 1px solid rgba(16, 185, 129, 0.15);
+}
+
+.divider {
+  width: 100%;
+  border: none;
+  border-top: 1px solid #f1f5f9;
+  margin: 28px 0;
+}
+
+.section-block {
+  width: 100%;
+  text-align: left;
+  margin-bottom: 28px;
+}
+
+.section-block:last-child {
+  margin-bottom: 0;
+}
+
+.section-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: #abaebd;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin: 0 0 14px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-title .line {
+  height: 2px;
+  background: linear-gradient(90deg, #e2e8f0 0%, transparent 100%);
+  flex: 1;
+}
+
+/* 💎 ကတ်ပြားအလှဆင်ခြင်းပုံစံသစ်များ (Edu & Courses) */
+.education-grid, .courses-grid, .classes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.edu-item-new, .course-item, .class-item {
+  padding: 16px;
+  background-color: #ffffff;
+  border: 1px solid #f1f5f9;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.edu-item-new:hover, .course-item:hover, .class-item:hover {
+  transform: scale(1.02);
+  background-color: #ffffff;
+  border-color: #a7f3d0;
+  box-shadow: 0 10px 20px rgba(16, 185, 129, 0.05);
+}
+
+.edu-item-new h3, .course-item h3, .class-item h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0 0 6px 0;
+}
+
+.edu-meta, .course-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.edu-meta .year, .course-meta .year {
+  color: var(--primary);
+  font-weight: 700;
+  background-color: var(--primary-light);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+/* 🏫 Class Items အလှ */
+.class-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.class-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.class-info .dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--primary);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--primary);
+}
+
+.class-info p {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 2px 0 0 0;
+}
+
+.room-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: var(--text-muted);
+  border-radius: 8px;
+}
+
+/* 🤍 အသစ်ပြောင်းလဲလိုက်သော Premium White Glass Footer */
+.main-footer {
+  background-color: var(--bg-card);
+  backdrop-filter: blur(10px);
+  padding: 32px 24px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.main-footer:hover {
+  transform: translateY(-5px);
+}
+
+.main-footer h4 {
+  color: var(--text-main);
+  margin: 0 0 16px 0;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+/* 🏷️ လိပ်စာအချက်အလက်များကို Badge ကွက်လေးများအဖြစ် ပြောင်းလဲခြင်း */
+.footer-contact ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-item-badge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background-color: #f8fafc;
+  border: 1px solid #f1f5f9;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: var(--text-main);
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.contact-item-badge:hover {
+  background-color: var(--primary-light);
+  border-color: #a7f3d0;
+  color: var(--primary);
+}
+
+.contact-icon {
+  font-size: 16px;
+  background-color: #ffffff;
+  padding: 6px;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.copyright {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #f1f5f9;
+  font-size: 11px;
+  text-align: center;
+  color: var(--text-muted);
+  font-weight: 500;
+}
